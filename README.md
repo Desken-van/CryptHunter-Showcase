@@ -1,8 +1,51 @@
 # CryptHunter
 
-CryptHunter is a portfolio research project for examining strategy behaviour in simulation. It brings market observations, paper fills, holdings and performance together so a researcher can explain how a simulated portfolio reached its final state. The public example follows a fictional allocation experiment from data readiness to reconciliation.
+CryptHunter is a portfolio research project for replaying historical crypto markets and evaluating strategy behaviour in simulation. The project combines market observations, hypothetical fills, holdings and performance. Two research tracks, **P3** and **ABC**, were tested on historical data with separate execution assumptions. A paper-account example below shows how the same types of records can be reconciled.
 
-[Dashboard](#dashboard) · [Sample run](#walkthrough-explain-a-paper-run) · [Comparison](#compare-runs-with-the-same-inputs) · [Data quality](#data-readiness-and-incomplete-runs)
+[Historical results](#historical-results-for-p3-and-abc) · [Dashboard](#dashboard) · [Sample run](#walkthrough-explain-a-paper-run) · [Comparison](#compare-runs-with-the-same-inputs) · [Data quality](#data-readiness-and-incomplete-runs)
+
+## Historical results for P3 and ABC
+
+The historical research has several distinct windows. An early monthly ABC series covers **2019–2026**. It used an optimistic fill assumption, so its purpose here is to show the history of the research. The later studies below have documented execution assumptions, cutoffs and accounting. The earliest decision window in these worked examples begins in **July 2020 for ABC V2** and **September 2022 for P3**.
+
+### Aligned historical comparison
+
+The September 8, 2026 capital-protection study compared P3 and ABC on **September 1, 2022 to August 1, 2026**, with **$1,000 in simulated starting equity** per account. The dates and starting capital match across the rows. The algorithms retain their own trading universes and execution assumptions.
+
+| Algorithm / configuration | Closing equity | Cumulative return | Maximum drawdown |
+| --- | ---: | ---: | --- |
+| P3 control | $2,606.15 | **+160.62%** | 35.47%, minute mark-to-market |
+| P3 with Balanced C2 protection | $2,400.58 | **+140.06%** | 24.19%, minute mark-to-market |
+| ABC Risk025 | $1,222.41 | **+22.24%** | 5.39% realised, 5.63% diagnostic mark-to-market |
+| ABC Risk100 | $2,150.72 | **+115.07%** | 19.86% realised, 20.67% diagnostic mark-to-market |
+| ABC Risk125 | $2,638.47 | **+163.85%** | 23.09% realised, 24.05% diagnostic mark-to-market |
+
+The higher-allocation ABC variants modelled cash-constrained exposure and did not model borrowed leverage or funding. Both failed two robustness gates in the full ABC study. Risk125's worst month on that full window was **−20.95%**. Diagnostic mark-to-market drawdown reflects the price of open positions under a later valuation overlay. Realised drawdown is based on booked outcomes.
+
+### P3 across rolling entry dates
+
+The full P3 replay ran through **August 19, 2026**. P3 control ended at **+167.70%** cumulative return with **35.47%** maximum drawdown. The exploratory Balanced C2 variant ended at **+146.72%** with **24.19%** maximum drawdown. The rolling-start test shows why the maximum drawdown and the worst start window are worth reading separately.
+
+| P3 variant | Profitable 12-month starts | Median 12-month return | Worst 12-month return | Median maximum drawdown |
+| --- | ---: | ---: | ---: | ---: |
+| Control | 32/36 | +19.47% | −14.83% | 27.62% |
+| Balanced C2 | 32/36 | +15.00% | −19.36% | 19.97% |
+
+The 12-month windows overlap. Balanced C2 was selected after an exploratory sweep, so these figures describe historical sensitivity to the entry date and protection configuration.
+
+### ABC by period and execution assumption
+
+The separate ABC V2 historical replay used **January 2022 through July 2026**. Its baseline marked **+$358.14** on **$1,000** initial equity, across **549 trades**, with a **40.8%** win rate and **5.57%** drawdown on four-hour closes. The marked result includes a position open at the cutoff. The study reports modelled fees, entry slippage and funding, and reruns the result under higher costs.
+
+| ABC V2 baseline result by close date | Trades in report | Net simulated P&L |
+| --- | ---: | ---: |
+| 2022 | 141 | −$5.73 |
+| 2023 | 108 | +$102.95 |
+| 2024 | 141 | +$83.56 |
+| 2025 | 116 | +$188.73 |
+| January–July 2026 | 43 | −$11.26 |
+
+An earlier out-of-sample ABC date window, **July 2020 through December 2021**, recorded **+$642.58 net over 399 trades** in a fixed-size uncoupled ledger. With the full detector warm-up requirement the result changed to **−$127.29 over 142 trades**. The two totals reflect different eligibility conditions. A positive sample outcome here is evidence about that replay configuration and window. The account comparisons above use historical market data and simulated execution.
 
 ## Dashboard
 
@@ -69,4 +112,4 @@ Data readiness is part of the result. A missing price can affect whether the sim
 
 ## Portfolio scope
 
-The examples are paper simulations using fictional figures. This showcase documents the research workflow and how to read its outputs. Application source, strategy internals and development history are private.
+The historical tables summarize recorded backtests. The two illustrations and the sample closing ledger use fictional figures. This showcase documents the research workflow and how to read its outputs. Application source, strategy internals and development history are private.
