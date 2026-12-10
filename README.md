@@ -2,7 +2,23 @@
 
 CryptHunter is a portfolio research project for replaying historical crypto markets and evaluating strategy behaviour in simulation. The project combines market observations, hypothetical fills, holdings and performance. Two research tracks, **P3** and **ABC**, were tested on historical data with separate execution assumptions. A paper-account example below shows how the same types of records can be reconciled.
 
-[Historical results](#historical-results-for-p3-and-abc) · [Dashboard](#dashboard) · [Sample run](#walkthrough-explain-a-paper-run) · [Comparison](#compare-runs-with-the-same-inputs) · [Data quality](#data-readiness-and-incomplete-runs)
+[Production screenshots](#production-screenshots) · [Historical results](#historical-results-for-p3-and-abc) · [Dashboard](#dashboard) · [Sample run](#walkthrough-explain-a-paper-run) · [Comparison](#compare-runs-with-the-same-inputs) · [Data quality](#data-readiness-and-incomplete-runs)
+
+## Production screenshots
+
+### Strategy analytics and calculator
+
+The public production calculator shows the early ABC simulation month by month. The selected year is 2025, the simulated starting balance is $1,000 and monthly contributions are zero. The page identifies the original fill assumptions and the limits of the data.
+
+[![CryptHunter production analytics with the ABC calculator and complete monthly results](screenshots/production-analytics.jpg)](screenshots/production-analytics.jpg)
+
+[Open the calculator on CryptHunter](https://crypt-hunter.com/en/analytics)
+
+### Public product overview
+
+The production overview demonstrates the signal card, candle chart, market context and liquidity heatmap in the product's public preview.
+
+[View the full-resolution production overview](screenshots/production-overview.jpg) · [Open CryptHunter](https://crypt-hunter.com/en)
 
 ## Historical results for P3 and ABC
 
@@ -49,10 +65,6 @@ An earlier out-of-sample ABC date window, **July 2020 through December 2021**, r
 
 ## Dashboard
 
-![Illustrated CryptHunter dashboard with a synthetic equity curve and example cash, drawdown and run status](demo.png)
-
-*Portfolio illustration. The positions, balances and performance shown here are synthetic.*
-
 The dashboard answers three related questions. **What data was available?** The run depends on observations and their timestamps. **What happened to the portfolio?** Paper fills explain changes to holdings and cash. **How did it perform over time?** The equity series gives the final balance context, including declines that the closing value alone can hide.
 
 | View | Typical evidence | What it helps explain |
@@ -65,7 +77,7 @@ The dashboard answers three related questions. **What data was available?** The 
 
 ## Walkthrough: explain a paper run
 
-The illustrated run starts with **$10,000** in cash and ends with **$10,340** in equity. A closing value is only the start of the analysis. A reviewer can reconstruct the balance from individual holdings and cash, then go back to the paper-execution records when an allocation changes unexpectedly.
+The sample paper account starts with **$10,000** in cash and ends with **$10,340** in equity. A closing value is only the start of the analysis. A reviewer can reconstruct the balance from individual holdings and cash, then go back to the paper-execution records when an allocation changes unexpectedly.
 
 | Closing component | Hypothetical value |
 | --- | ---: |
@@ -75,11 +87,7 @@ The illustrated run starts with **$10,000** in cash and ends with **$10,340** in
 | Cash | $2,800 |
 | **Total equity** | **$10,340** |
 
-![Illustrated position ledger with three holdings, $2,800 cash and $10,340 total equity](walkthrough.png)
-
-*Illustrated reconciliation of the sample closing balance. Cash plus the marked value of the three positions equals total equity.*
-
-The three positions add up to **$7,540**. Adding cash gives **$10,340**, a simple gain of **3.4%** on the starting value in this example, which assumes no external cash movements. The dashboard also shows a fictional maximum drawdown of **3.2%**. Drawdown measures a decline from an earlier equity peak during the run, so it describes a different part of the path than the change from opening balance to closing balance.
+The three positions add up to **$7,540**. Adding cash gives **$10,340**, a simple gain of **3.4%** on the starting value in this example, which assumes no external cash movements. For this fictional account, assume a maximum drawdown of **3.2%**. Drawdown measures a decline from an earlier equity peak during the run, so it describes a different part of the path than the change from opening balance to closing balance.
 
 A planned adjustment and a completed paper fill are separate events. For example, the strategy can record a plan to change an allocation when an observation is missing. A pending plan should remain visible for review while the ledger reflects only completed activity. When a simulated fill is recorded, its change to cash and quantity can be reconciled against the next portfolio snapshot.
 
@@ -112,4 +120,4 @@ Data readiness is part of the result. A missing price can affect whether the sim
 
 ## Portfolio scope
 
-The historical tables summarize recorded backtests. The two illustrations and the sample closing ledger use fictional figures. This showcase documents the research workflow and how to read its outputs. Application source, strategy internals and development history are private.
+The screenshots were captured from the public production site. The historical tables summarize recorded backtests. The sample paper-account reconciliation uses fictional figures. This showcase documents the research workflow and how to read its outputs. Application source, strategy internals and development history are private.
